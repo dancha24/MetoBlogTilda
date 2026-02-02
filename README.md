@@ -1,6 +1,6 @@
 <div align="center">
 
-# BlogTilda
+# MetoBlogTilda
 
 ### Шаблон статей для Tilda с AI-агентом
 
