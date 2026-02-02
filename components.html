@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Компоненты для статей - копируй и вставляй</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 50px auto; padding: 20px; background: #f5f5f5; }
+        .component-block { background: #fff; border-radius: 10px; padding: 20px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .component-title { font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #2154b2; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 20px; border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+        code { font-family: 'Consolas', 'Monaco', monospace; }
+        .note { background: #fef3c7; padding: 15px; border-radius: 8px; margin-bottom: 15px; font-size: 14px; }
+        .note-blue { background: #dbeafe; padding: 15px; border-radius: 8px; margin-bottom: 15px; font-size: 14px; }
+        h2 { color: #2154b2; border-bottom: 2px solid #2154b2; padding-bottom: 10px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+<h1>Компоненты для статей в Tilda</h1>
+<p>Копируйте нужные блоки HTML и вставляйте в статьи. Заменяйте текст на свой.</p>
+
+<h2>Обязательные элементы</h2>
+
+<!-- ============================================== -->
+<div class="component-block">
+    <div class="component-title">Хлебные крошки</div>
+    <div class="note-blue">Замените категорию на нужную (РВП, ВНЖ, Гражданство и т.д.)</div>
+    <pre><code>&lt;nav class="article-breadcrumbs"&gt;
+    &lt;a href="/"&gt;Главная&lt;/a&gt;
+    &lt;span&gt;/&lt;/span&gt;
+    &lt;a href="/blog"&gt;Статьи&lt;/a&gt;
+    &lt;span&gt;/&lt;/span&gt;
+    &lt;a href="/blog/grazhdanstvo"&gt;Гражданство&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+</div>
+
+<!-- ============================================== -->
+<div class="component-block">
+    <div class="component-title">Hero баннер (горизонтальный)</div>
+    <div class="note">Текст слева, картинка справа. Синяя полоса слева от текста.</div>
+    <pre><code>&lt;div class="article-hero hero-horizontal hero-h2"&gt;
+    &lt;div class="hero-horizontal-content"&gt;
+        &lt;h1&gt;Заголовок статьи&lt;/h1&gt;
+        &lt;div class="hero-horizontal-meta"&gt;29 мая 2025&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="hero-horizontal-image"&gt;
+        &lt;img src="URL_ИЗОБРАЖЕНИЯ" alt="Заголовок статьи"&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+
+<!-- ============================================== -->
+<div class="component-block">
+    <div class="component-title">Вводный текст</div>
+    <pre><code>&lt;div class="article-intro"&gt;
+    Здесь вводный текст статьи. Краткое описание того, о чём пойдёт речь.
+&lt;/div&gt;</code></pre>
+</div>
+
+<h2>Структура статьи</h2>
+
+<!-- ============================================== -->
+<div class="component-block">
+    <div class="component-title">Секция с заголовком H2</div>
+    <div class="note">id должен совпадать с href в оглавлении</div>
+    <pre><code>&lt;section class="article-section" id="section1"&gt;
+    &lt;h2&gt;Заголовок раздела&lt;/h2&gt;
+    &lt;p&gt;Текст параграфа. Можно добавлять несколько параграфов.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+</div>
+
+<!-- ============================================== -->
+<div class="component-block">
+    <div class="component-title">Оглавление (для мобильных)</div>
+    <pre><code>&lt;div class="article-toc"&gt;
+    &lt;h2 class="article-toc-title"&gt;Содержание&lt;/h2&gt;
+    &lt;ul class="article-toc-list"&gt;
+        &lt;li&gt;&lt;a href="#section1"&gt;Первый раздел&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#section2"&gt;Второй раздел&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#section3"&gt;Третий раздел&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+</div>
+
+<h2>Списки</h2>
+
+<!-- ============================================== -->
+<div class="component-block">
+    <div class="component-title">Нумерованный список (01, 02, 03...)</div>
+    <div class="note-blue">Для списков оснований, этапов, вариантов</div>
+    <pre><code>&lt;ol class="numbered-list"&gt;
+    &lt;li&gt;&lt;strong&gt;По рождению.&lt;/strong&gt; Если один из родителей гражданин РФ.&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;По браку.&lt;/strong&gt; После 3 лет брака с гражданином РФ.&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Носитель русского языка.&lt;/strong&gt; Упрощённый порядок.&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+</div>
+
+<!-- ============================================== -->
+<div class="component-block">
+    <div class="component-title">Список документов (с галочками)</div>
+    <pre><code>&lt;ul class="doc-list"&gt;
+    &lt;li&gt;Паспорт с нотариальным переводом&lt;/li&gt;
+    &lt;li&gt;Вид на жительство (ВНЖ)&lt;/li&gt;
+    &lt;li&gt;Свидетельство о рождении&lt;/li&gt;
+    &lt;li&gt;Квитанция об оплате госпошлины&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+</div>
+
+<!-- ============================================== -->
+<div class="component-block">
+    <div class="component-title">Простой список (с точками)</div>
+    <pre><code>&lt;ul class="simple-list"&gt;
+    &lt;li&gt;Первый пункт списка&lt;/li&gt;
+    &lt;li&gt;Второй пункт списка&lt;/li&gt;
+    &lt;li&gt;Третий пункт списка&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+</div>
+
+<!-- ============================================== -->
+<div class="component-block">
+    <div class="component-title">Зелёный список (освобождены, разрешено)</div>
+    <pre><code>&lt;ul class="exempt-list"&gt;
+    &lt;li&gt;Участники программы переселения&lt;/li&gt;
+    &lt;li&gt;Носители русского языка&lt;/li&gt;
+    &lt;li&gt;Лица старше 65/60 лет&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+</div>
+
+<!-- ============================================== -->
+<div class="component-block">
+    <div class="component-title">Красный список (исключения, запрещено)</div>
+    <pre><code>&lt;ul class="exclusion-list"&gt;
+    &lt;li&gt;Супруги граждан РФ (требуется сертификат)&lt;/li&gt;
+    &lt;li&gt;Нетрудоспособные родители&lt;/li&gt;
+    &lt;li&gt;Лица с детьми-гражданами РФ&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+</div>
+
+<h2>Шаги и инструкции</h2>
+
+<!-- ============================================== -->
+<div class="component-block">
+    <div class="component-title">Блок с шагом</div>
+    <pre><code>&lt;div class="step-block"&gt;
+    &lt;span class="step-number"&gt;Шаг 1&lt;/span&gt;
+    &lt;h3&gt;Название шага&lt;/h3&gt;
+    &lt;p&gt;Описание того, что нужно сделать.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+</div>
+
+<!-- ============================================== -->
+<div class="component-block">
+    <div class="component-title">Контейнер шагов</div>
+    <pre><code>&lt;div class="steps-container"&gt;
+    &lt;div class="step-block"&gt;
+        &lt;span class="step-number"&gt;Шаг 1&lt;/span&gt;
+        &lt;h3&gt;Первый шаг&lt;/h3&gt;
+        &lt;p&gt;Описание.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="step-block"&gt;
+        &lt;span class="step-number"&gt;Шаг 2&lt;/span&gt;
+        &lt;h3&gt;Второй шаг&lt;/h3&gt;
+        &lt;p&gt;Описание.&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+
+<!-- ============================================== -->
+<div class="component-block">
+    <div class="component-title">Нумерованные действия</div>
+    <pre><code>&lt;ol class="step-items"&gt;
+    &lt;li&gt;Прийти в отдел МВД в приёмные часы&lt;/li&gt;
+    &lt;li&gt;Передать инспектору пакет документов&lt;/li&gt;
+    &lt;li&gt;Получить отметку о приёме&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+</div>
+
+<h2>Информационные блоки</h2>
+
+<!-- ============================================== -->
+<div class="component-block">
+    <div class="component-title">Информационные карточки (сроки, цифры)</div>
+    <pre><code>&lt;div class="info-cards"&gt;
+    &lt;div class="info-card"&gt;
+        &lt;div class="info-card-value"&gt;30 дней&lt;/div&gt;
+        &lt;div class="info-card-label"&gt;Для граждан ЕАЭС&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="info-card"&gt;
+        &lt;div class="info-card-value"&gt;7 дней&lt;/div&gt;
+        &lt;div class="info-card-label"&gt;Для безвизовых стран&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+
+<!-- ============================================== -->
+<div class="component-block">
+    <div class="component-title">Блок "Важно"</div>
+    <pre><code>&lt;div class="info-box"&gt;
+    &lt;div class="info-box-title"&gt;Важно&lt;/div&gt;
+    &lt;p&gt;Все документы на иностранном языке должны быть переведены и нотариально заверены.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+</div>
+
+<h2>Интерактивные элементы</h2>
+
+<!-- ============================================== -->
+<div class="component-block">
+    <div class="component-title">Табы (способы подачи)</div>
+    <pre><code>&lt;div class="submission-methods"&gt;
+    &lt;div class="method-tabs"&gt;
+        &lt;button type="button" class="method-tab active" data-tab="tab1"&gt;Лично в МВД&lt;/button&gt;
+        &lt;button type="button" class="method-tab" data-tab="tab2"&gt;Через Госуслуги&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;div class="method-content active" id="tab1"&gt;
+        &lt;h4&gt;Отдел по вопросам миграции МВД&lt;/h4&gt;
+        &lt;p&gt;Описание способа подачи лично.&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="method-content" id="tab2"&gt;
+        &lt;h4&gt;Портал Госуслуг&lt;/h4&gt;
+        &lt;p&gt;Описание онлайн-способа.&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+
+<!-- ============================================== -->
+<div class="component-block">
+    <div class="component-title">Аккордеон (FAQ)</div>
+    <pre><code>&lt;div class="accordion"&gt;
+    &lt;div class="accordion-item"&gt;
+        &lt;div class="accordion-header"&gt;Какие документы заменяют экзамен?&lt;/div&gt;
+        &lt;div class="accordion-content"&gt;
+            &lt;ul class="simple-list"&gt;
+                &lt;li&gt;Диплом СССР до 1991 года&lt;/li&gt;
+                &lt;li&gt;Диплом РФ после 1991 года&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="accordion-item"&gt;
+        &lt;div class="accordion-header"&gt;Второй вопрос&lt;/div&gt;
+        &lt;div class="accordion-content"&gt;
+            &lt;p&gt;Ответ на второй вопрос.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+
+<h2>Видео и таблицы</h2>
+
+<!-- ============================================== -->
+<div class="component-block">
+    <div class="component-title">Видеоплеер VK + ссылки на другие платформы</div>
+    <div class="note">Плеер VK встроенный, кнопки YouTube/Rutube/Дзен — ссылки, открываются в новой вкладке. Видео может не быть — тогда блок не добавляем.</div>
+    <div class="note-blue">Замените ссылки на нужные:<br>
+    • VK iframe: oid=-ГРУППА&amp;id=ВИДЕО&amp;hd=2<br>
+    • YouTube/Rutube/Дзен: обычные ссылки на видео</div>
+    <pre><code>&lt;div class="video-block"&gt;
+    &lt;div class="video-player-wrapper"&gt;
+        &lt;iframe src="https://vk.com/video_ext.php?oid=-231040703&amp;id=456239019&amp;hd=2" title="Видео ВКонтакте" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen&gt;&lt;/iframe&gt;
+    &lt;/div&gt;
+    &lt;div class="video-platforms"&gt;
+        &lt;span class="video-platform-btn active"&gt;
+            &lt;svg viewBox="0 0 24 24"&gt;&lt;path fill="#0077FF" d="M21.579 6.855c.14-.465 0-.806-.662-.806h-2.193c-.558 0-.813.295-.953.619 0 0-1.115 2.719-2.695 4.482-.51.51-.743.673-1.021.673-.139 0-.341-.163-.341-.628V6.855c0-.558-.161-.806-.627-.806H9.642c-.348 0-.558.259-.558.504 0 .528.79.65.871 2.138v3.228c0 .707-.128.836-.407.836-.743 0-2.551-2.729-3.624-5.852-.209-.606-.42-.848-.98-.848H2.752c-.627 0-.752.295-.752.619 0 .582.743 3.462 3.461 7.271 1.812 2.601 4.363 4.011 6.687 4.011 1.393 0 1.565-.313 1.565-.852v-1.97c0-.627.132-.752.574-.752.325 0 .882.163 2.183 1.417 1.486 1.486 1.732 2.153 2.568 2.153h2.193c.627 0 .94-.313.759-.932-.198-.615-.907-1.51-1.849-2.569-.51-.604-1.276-1.254-1.508-1.579-.325-.418-.232-.604 0-.976 0 0 2.672-3.763 2.95-5.04z"/&gt;&lt;/svg&gt;
+            &lt;span&gt;ВКонтакте&lt;/span&gt;
+        &lt;/span&gt;
+        &lt;a href="https://www.youtube.com/watch?v=VIDEO_ID" target="_blank" rel="noopener noreferrer" class="video-platform-btn"&gt;
+            &lt;svg viewBox="0 0 24 24"&gt;&lt;path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/&gt;&lt;/svg&gt;
+            &lt;span&gt;YouTube&lt;/span&gt;
+        &lt;/a&gt;
+        &lt;a href="https://rutube.ru/video/VIDEO_ID/" target="_blank" rel="noopener noreferrer" class="video-platform-btn"&gt;
+            &lt;svg viewBox="0 0 24 24"&gt;&lt;path fill="#000" d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 12.533l-7.773 4.493c-.5.289-1.121-.072-1.121-.649V7.623c0-.577.621-.938 1.121-.649l7.773 4.493a.75.75 0 0 1 0 1.299v-.133z"/&gt;&lt;/svg&gt;
+            &lt;span&gt;Rutube&lt;/span&gt;
+        &lt;/a&gt;
+        &lt;a href="https://dzen.ru/video/watch/VIDEO_ID" target="_blank" rel="noopener noreferrer" class="video-platform-btn"&gt;
+            &lt;svg viewBox="0 0 24 24"&gt;&lt;path fill="#000" d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 3.6c4.638 0 8.4 3.762 8.4 8.4s-3.762 8.4-8.4 8.4-8.4-3.762-8.4-8.4S7.362 3.6 12 3.6zm-1.2 4.8v7.2l6-3.6-6-3.6z"/&gt;&lt;/svg&gt;
+            &lt;span&gt;Дзен&lt;/span&gt;
+        &lt;/a&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+
+<!-- ============================================== -->
+<div class="component-block">
+    <div class="component-title">Таблица</div>
+    <div class="note-blue">Добавляйте/удаляйте строки и столбцы по необходимости. Модификаторы: compact (компактная), first-col-highlight (выделенный первый столбец).</div>
+    <pre><code>&lt;div class="article-table-wrapper"&gt;
+    &lt;table class="article-table"&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th&gt;Заголовок 1&lt;/th&gt;
+                &lt;th&gt;Заголовок 2&lt;/th&gt;
+                &lt;th&gt;Заголовок 3&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Данные 1&lt;/td&gt;
+                &lt;td&gt;Данные 2&lt;/td&gt;
+                &lt;td&gt;Данные 3&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Данные 4&lt;/td&gt;
+                &lt;td&gt;Данные 5&lt;/td&gt;
+                &lt;td&gt;Данные 6&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+</div>
+
+<!-- ============================================== -->
+<div class="component-block">
+    <div class="component-title">Таблица с выделенным первым столбцом</div>
+    <div class="note">Первый столбец выделен — подходит для списка параметров со значениями.</div>
+    <pre><code>&lt;div class="article-table-wrapper"&gt;
+    &lt;table class="article-table first-col-highlight"&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th&gt;Параметр&lt;/th&gt;
+                &lt;th&gt;Значение&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Срок рассмотрения&lt;/td&gt;
+                &lt;td&gt;До 6 месяцев&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Госпошлина&lt;/td&gt;
+                &lt;td&gt;3 500 рублей&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Куда подавать&lt;/td&gt;
+                &lt;td&gt;ГУВМ МВД по месту жительства&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+</div>
+
+<h2>CTA и финальные блоки</h2>
+
+<!-- ============================================== -->
+<div class="component-block">
+    <div class="component-title">CTA блок (призыв к действию)</div>
+    <div class="note">Размещается перед блоком "Полезная информация"</div>
+    <pre><code>&lt;div class="cta-box"&gt;
+    &lt;h3&gt;Не знаете с чего начать?&lt;/h3&gt;
+    &lt;p&gt;Оставьте заявку на бесплатную консультацию&lt;/p&gt;
+    &lt;a href="#" class="cta-button"&gt;Заказать консультацию&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+</div>
+
+<!-- ============================================== -->
+<div class="component-block">
+    <div class="component-title">Блок "Полезная информация" (обязательный)</div>
+    <div class="note">ВСЕГДА добавляется в конце article-main, после CTA блока. Ведёт на информационный портал.</div>
+    <pre><code>&lt;div class="info-portal-block"&gt;
+    &lt;a href="https://migra-pro.com/informaciya" target="_blank" rel="noopener noreferrer"&gt;
+        &lt;div class="info-portal-title"&gt;
+            &lt;svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"&gt;
+                &lt;path d="M7.5 12L10.5 15L16.5 9M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="#2154b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/&gt;
+            &lt;/svg&gt;
+            Полезная информация
+        &lt;/div&gt;
+        &lt;p class="info-portal-text"&gt;
+            Здесь вы найдете ответы на наиболее распространенные вопросы&lt;br&gt;
+            на темы получения РВП, ВНЖ и гражданства России,&lt;br&gt;
+            ознакомитесь с подробными статьями и инструкциями,&lt;br&gt;
+            а так же получите информацию о свежих новостях и изменениях&lt;br&gt;
+            в Российском миграционном законодательстве.
+        &lt;/p&gt;
+    &lt;/a&gt;
+&lt;/div&gt;</code></pre>
+</div>
+
+<!-- ============================================== -->
+<div class="component-block">
+    <div class="component-title">Нумерованные карточки (сетка)</div>
+    <div class="note-blue">Альтернатива numbered-list для визуального представления</div>
+    <pre><code>&lt;div class="numbered-cards"&gt;
+    &lt;div class="numbered-card"&gt;
+        &lt;div class="numbered-card-number"&gt;01&lt;/div&gt;
+        &lt;h4&gt;По рождению&lt;/h4&gt;
+        &lt;p&gt;Если родитель — гражданин РФ.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="numbered-card"&gt;
+        &lt;div class="numbered-card-number"&gt;02&lt;/div&gt;
+        &lt;h4&gt;По браку&lt;/h4&gt;
+        &lt;p&gt;После 3 лет брака.&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</div>
+
+<h2>Полная структура статьи</h2>
+
+<!-- ============================================== -->
+<div class="component-block">
+    <div class="component-title">Шаблон полной статьи</div>
+    <div class="note">Базовая структура. Добавляйте компоненты внутрь article-main.</div>
+    <pre><code>&lt;div class="article-wrapper"&gt;
+
+    &lt;!-- Хлебные крошки --&gt;
+    &lt;nav class="article-breadcrumbs"&gt;
+        &lt;a href="/"&gt;Главная&lt;/a&gt;
+        &lt;span&gt;/&lt;/span&gt;
+        &lt;a href="/blog"&gt;Статьи&lt;/a&gt;
+        &lt;span&gt;/&lt;/span&gt;
+        &lt;a href="/blog/grazhdanstvo"&gt;Гражданство&lt;/a&gt;
+    &lt;/nav&gt;
+
+    &lt;!-- Hero баннер --&gt;
+    &lt;div class="article-hero hero-horizontal hero-h2"&gt;
+        &lt;div class="hero-horizontal-content"&gt;
+            &lt;h1&gt;Заголовок статьи&lt;/h1&gt;
+            &lt;div class="hero-horizontal-meta"&gt;1 февраля 2026&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="hero-horizontal-image"&gt;
+            &lt;img src="URL_ИЗОБРАЖЕНИЯ" alt="Заголовок"&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;header class="article-header"&gt;&lt;/header&gt;
+
+    &lt;!-- Вводный текст --&gt;
+    &lt;div class="article-intro"&gt;
+        Краткое введение в тему статьи.
+    &lt;/div&gt;
+
+    &lt;!-- Двухколоночная структура --&gt;
+    &lt;div class="article-layout"&gt;
+
+        &lt;div class="article-main"&gt;
+
+            &lt;!-- Оглавление --&gt;
+            &lt;div class="article-toc"&gt;
+                &lt;h2 class="article-toc-title"&gt;Содержание&lt;/h2&gt;
+                &lt;ul class="article-toc-list"&gt;
+                    &lt;li&gt;&lt;a href="#section1"&gt;Первый раздел&lt;/a&gt;&lt;/li&gt;
+                    &lt;li&gt;&lt;a href="#section2"&gt;Второй раздел&lt;/a&gt;&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/div&gt;
+
+            &lt;!-- Секции --&gt;
+            &lt;section class="article-section" id="section1"&gt;
+                &lt;h2&gt;Первый раздел&lt;/h2&gt;
+                &lt;p&gt;Содержимое.&lt;/p&gt;
+            &lt;/section&gt;
+
+            &lt;section class="article-section" id="section2"&gt;
+                &lt;h2&gt;Второй раздел&lt;/h2&gt;
+                &lt;p&gt;Содержимое.&lt;/p&gt;
+            &lt;/section&gt;
+
+            &lt;!-- CTA --&gt;
+            &lt;div class="cta-box"&gt;
+                &lt;h3&gt;Нужна помощь?&lt;/h3&gt;
+                &lt;p&gt;Закажите консультацию&lt;/p&gt;
+                &lt;a href="#" class="cta-button"&gt;Заказать&lt;/a&gt;
+            &lt;/div&gt;
+
+        &lt;/div&gt;&lt;!-- /.article-main --&gt;
+
+        &lt;!-- Сайдбар --&gt;
+        &lt;aside class="article-sidebar"&gt;
+            &lt;div class="sidebar-toc"&gt;
+                &lt;div class="sidebar-toc-title"&gt;Содержание&lt;/div&gt;
+                &lt;div class="sidebar-toc-content"&gt;
+                    &lt;ul class="sidebar-toc-list"&gt;
+                        &lt;li&gt;&lt;a href="#section1"&gt;Первый раздел&lt;/a&gt;&lt;/li&gt;
+                        &lt;li&gt;&lt;a href="#section2"&gt;Второй раздел&lt;/a&gt;&lt;/li&gt;
+                    &lt;/ul&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class="sidebar-form collapsed"&gt;
+                &lt;div class="sidebar-form-header"&gt;
+                    &lt;h3 class="sidebar-form-title"&gt;Есть вопрос&lt;br&gt;по этой теме?&lt;/h3&gt;
+                    &lt;div class="sidebar-form-arrow"&gt;&lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class="sidebar-form-content"&gt;
+                    &lt;p class="sidebar-form-text"&gt;Получите ответ бесплатно&lt;/p&gt;
+                    &lt;a href="#cons" class="article-sidebar-btn"&gt;Заказать консультацию&lt;/a&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/aside&gt;
+
+    &lt;/div&gt;&lt;!-- /.article-layout --&gt;
+
+&lt;/div&gt;</code></pre>
+</div>
+
+</body>
+</html>

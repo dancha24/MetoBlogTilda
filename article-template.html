@@ -1,0 +1,2482 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шаблон статьи для Tilda</title>
+    <!--
+    =====================================================
+    ИНСТРУКЦИЯ ПО ИСПОЛЬЗОВАНИЮ В TILDA:
+    =====================================================
+    1. Добавьте блок T123 (HTML-код) на страницу
+    2. Скопируйте CSS (между тегами <style>) в раздел CSS блока
+    3. Скопируйте HTML (содержимое <div class="article-wrapper">) в раздел HTML
+    4. Скопируйте JS (между тегами <script>) в раздел JS
+    5. Замените контент на свой по образцу
+    =====================================================
+    -->
+    <style>
+/* ========== НАЧАЛО CSS ДЛЯ TILDA ========== */
+/* Скопируйте этот CSS в настройки блока T123 */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+.article-wrapper {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    max-width: 1200px;
+    margin: 0 auto !important;
+    padding: 0 20px !important;
+    color: #1a1a1a;
+    line-height: 1.7;
+    box-sizing: border-box;
+}
+
+/* Адаптивная ширина контейнера */
+@media (max-width: 1200px) {
+    .article-wrapper {
+        max-width: 980px;
+    }
+}
+
+@media (max-width: 980px) {
+    .article-wrapper {
+        max-width: 960px;
+    }
+}
+
+@media (max-width: 960px) {
+    .article-wrapper {
+        max-width: 640px;
+    }
+}
+
+@media (max-width: 640px) {
+    .article-wrapper {
+        max-width: 480px;
+    }
+}
+
+@media (max-width: 480px) {
+    .article-wrapper {
+        max-width: 320px;
+        padding: 20px 15px;
+    }
+}
+
+.article-wrapper * {
+    box-sizing: border-box;
+}
+
+/* Двухколоночная структура */
+.article-layout {
+    display: grid !important;
+    grid-template-columns: 1fr 320px !important;
+    gap: 40px !important;
+    align-items: start !important;
+    position: relative;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.article-main {
+    min-width: 0;
+    grid-column: 1;
+    grid-row: 1;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* Сайдбар */
+.article-sidebar {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 195px; /* 175px шапка + 20px отступ для 1200px+ */
+    align-self: start !important;
+    height: fit-content;
+    grid-column: 2;
+    grid-row: 1;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* Высота шапки для разных экранов */
+@media (max-width: 1200px) {
+    .article-sidebar {
+        top: 165px; /* 145px шапка + 20px отступ для 980-1200px */
+    }
+}
+
+.sidebar-toc {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 1px solid #e2e8f0;
+}
+
+.sidebar-toc-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+    padding: 18px 20px;
+    color: #1e293b;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.sidebar-toc.collapsed .sidebar-toc-title {
+    border-bottom: none;
+}
+
+.sidebar-toc-title::after {
+    content: '';
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    background: rgba(33, 84, 178, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.sidebar-toc-title::before {
+    content: '';
+    position: absolute;
+    right: 31px;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid #2154b2;
+    border-bottom: 2px solid #2154b2;
+    transform: rotate(45deg);
+    transition: transform 0.3s;
+    margin-top: -3px;
+}
+
+.sidebar-toc.collapsed .sidebar-toc-title::before {
+    transform: rotate(-135deg);
+    margin-top: 3px;
+}
+
+.sidebar-toc-content {
+    padding: 15px 20px 20px;
+}
+
+.sidebar-toc.collapsed .sidebar-toc-content {
+    display: none;
+}
+
+.sidebar-toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-toc.collapsed .sidebar-toc-list {
+    display: none;
+}
+
+.sidebar-toc-list li {
+    margin-bottom: 12px;
+}
+
+.sidebar-toc-list li:last-child {
+    margin-bottom: 0;
+}
+
+.sidebar-toc-list a {
+    color: #374151 !important;
+    text-decoration: none !important;
+    font-size: 14px;
+    transition: all 0.2s;
+    display: block;
+    line-height: 1.4;
+}
+
+.sidebar-toc-list a:hover {
+    color: #2154b2 !important;
+}
+
+.sidebar-toc-list a.active {
+    color: #2154b2 !important;
+    font-weight: 500;
+}
+
+/* Форма в сайдбаре */
+.sidebar-form {
+    background: #2154b2;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.sidebar-form-header {
+    padding: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.sidebar-form-title {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+}
+
+.sidebar-form-arrow {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.sidebar-form-arrow::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: rotate(45deg);
+    transition: transform 0.3s;
+    margin-top: -3px;
+}
+
+.sidebar-form.collapsed .sidebar-form-arrow::before {
+    transform: rotate(-135deg);
+    margin-top: 3px;
+}
+
+.sidebar-form-content {
+    padding: 0 20px 20px;
+    display: block;
+    position: relative;
+    overflow: hidden;
+}
+
+.sidebar-form.collapsed .sidebar-form-content {
+    display: none;
+}
+
+.sidebar-form-text {
+    color: rgba(255,255,255,0.9);
+    font-size: 13px;
+    margin: 0 0 15px 0;
+    line-height: 1.5;
+}
+
+.article-sidebar-btn {
+    width: 100% !important;
+    padding: 12px 15px !important;
+    border: 2px solid #fff !important;
+    border-radius: 12px !important;
+    background: transparent !important;
+    color: #fff !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: all 0.2s !important;
+    display: block !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    line-height: 1.4 !important;
+    text-decoration: none !important;
+}
+
+.article-sidebar-btn:hover {
+    background: #fff !important;
+    color: #2154b2 !important;
+    text-decoration: none !important;
+}
+
+/* Хлебные крошки */
+.article-breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.article-breadcrumbs a {
+    color: #333 !important;
+    text-decoration: none !important;
+    transition: color 0.2s;
+}
+
+.article-breadcrumbs a:hover {
+    color: #2154b2 !important;
+}
+
+.article-breadcrumbs span {
+    color: #999 !important;
+}
+
+/* Креатив (Hero баннер) */
+.article-hero {
+    margin-bottom: 20px;
+}
+
+/* ========== ГОРИЗОНТАЛЬНЫЙ HERO (текст слева, картинка справа) ========== */
+
+.hero-horizontal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-radius: 24px;
+    overflow: hidden;
+    min-height: 320px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.hero-horizontal-content {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero-horizontal-content h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    color: #1a1a1a;
+    line-height: 1.2;
+}
+
+.hero-horizontal-meta {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.hero-horizontal-image {
+    overflow: hidden;
+}
+
+.hero-horizontal-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    min-height: 320px;
+}
+
+/* Модификатор: акцентная полоса слева */
+.hero-h2 .hero-horizontal-content {
+    border-left: 5px solid #2154b2;
+    background: #fff;
+}
+
+/* Адаптивность горизонтального hero */
+@media (max-width: 768px) {
+    .hero-horizontal {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .hero-horizontal-image {
+        order: -1;
+    }
+
+    .hero-horizontal-image img {
+        min-height: 200px;
+        max-height: 220px;
+    }
+
+    .hero-horizontal-content {
+        padding: 24px;
+    }
+
+    .hero-horizontal-content h1 {
+        font-size: 22px;
+    }
+
+    .hero-h2 .hero-horizontal-content {
+        border-left: none;
+        border-top: 4px solid #2154b2;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-horizontal-content {
+        padding: 20px;
+    }
+
+    .hero-horizontal-content h1 {
+        font-size: 18px;
+    }
+
+    .hero-horizontal-image img {
+        min-height: 160px;
+        max-height: 180px;
+    }
+}
+
+/* Заголовок статьи (дата под креативом) */
+.article-header {
+    margin-bottom: 25px;
+    margin-top: 15px;
+}
+
+.article-title {
+    font-size: 36px;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+    line-height: 1.2;
+    color: #111;
+}
+
+.article-date {
+    font-size: 14px;
+    color: #666;
+}
+
+/* Вводный текст */
+.article-intro {
+    font-size: 18px;
+    color: #444;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Оглавление в контенте (скрыто на десктопе, видно на мобильных) */
+.article-toc {
+    display: none;
+    background: #f8fafc;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 40px;
+    border: 1px solid #e2e8f0;
+}
+
+.article-toc-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 20px 0;
+    color: #1e293b;
+}
+
+.article-toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.article-toc-list li {
+    margin-bottom: 12px;
+}
+
+.article-toc-list a {
+    color: #475569;
+    text-decoration: none;
+    font-size: 15px;
+    transition: all 0.2s;
+    display: inline-block;
+}
+
+.article-toc-list a:hover {
+    color: #2154b2;
+    transform: translateX(5px);
+}
+
+/* Секции статьи */
+.article-section {
+    margin-bottom: 35px;
+}
+
+.article-section h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 18px 0;
+    color: #111;
+    padding-top: 15px;
+}
+
+.article-section h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 22px 0 12px 0;
+    color: #1e293b;
+}
+
+.article-section p {
+    margin: 0 0 15px 0;
+    color: #374151;
+}
+
+/* Нумерованные карточки оснований */
+.numbered-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.numbered-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.numbered-card:hover {
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    transform: translateY(-3px);
+    border-color: #2154b2;
+}
+
+.numbered-card-number {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2154b2;
+    margin-bottom: 10px;
+    opacity: 0.8;
+}
+
+.numbered-card h4 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 10px 0;
+    color: #1e293b;
+}
+
+.numbered-card p {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Список документов */
+.doc-list {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0;
+}
+
+.doc-list li {
+    position: relative;
+    padding: 14px 18px 14px 50px;
+    background: #f8fafc;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    color: #374151;
+    border-left: 4px solid #2154b2;
+    transition: all 0.2s;
+}
+
+.doc-list li:hover {
+    background: #f1f5f9;
+}
+
+.doc-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px;
+    height: 22px;
+    background: #2154b2;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Нумерованный список (как doc-list, но с цифрами) */
+.numbered-list {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0;
+    counter-reset: numbered-counter;
+}
+
+.numbered-list li {
+    position: relative;
+    padding: 14px 18px 14px 55px;
+    background: #f8fafc;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    color: #374151;
+    border-left: 4px solid #2154b2;
+    transition: all 0.2s;
+    counter-increment: numbered-counter;
+}
+
+.numbered-list li:hover {
+    background: #f1f5f9;
+}
+
+.numbered-list li::before {
+    content: counter(numbered-counter, decimal-leading-zero);
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    font-weight: 700;
+    color: #2154b2;
+}
+
+/* Блоки с шагами */
+.steps-container {
+    margin: 20px 0;
+}
+
+.step-block {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 18px;
+    position: relative;
+    overflow: hidden;
+}
+
+.step-block::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: #2154b2;
+}
+
+.step-number {
+    display: inline-block;
+    background: #2154b2;
+    color: #fff;
+    padding: 6px 16px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.step-block h3 {
+    margin: 0 0 12px 0 !important;
+    padding: 0;
+}
+
+.step-block p {
+    margin: 0;
+}
+
+/* Нумерованные шаги внутри блока */
+.step-items {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0 0 0;
+    counter-reset: step-counter;
+}
+
+.step-items li {
+    position: relative;
+    padding: 12px 18px 12px 55px;
+    background: #f8fafc;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    counter-increment: step-counter;
+}
+
+.step-items li::before {
+    content: counter(step-counter);
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    background: #2154b2;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Список исключений (с X) */
+.exclusion-list {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0;
+}
+
+.exclusion-list li {
+    position: relative;
+    padding: 12px 18px 12px 45px;
+    background: #fef2f2;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: #7f1d1d;
+    border-left: 4px solid #ef4444;
+}
+
+.exclusion-list li::before {
+    content: '✕';
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ef4444;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* Список с галочками (освобождены от экзамена) */
+.exempt-list {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0;
+}
+
+.exempt-list li {
+    position: relative;
+    padding: 12px 18px 12px 45px;
+    background: #f0fdf4;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    color: #166534;
+    border-left: 4px solid #22c55e;
+}
+
+.exempt-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #22c55e;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* Информационные карточки со сроками */
+.info-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.info-card {
+    background: #2154b2;
+    color: #fff;
+    border-radius: 16px;
+    padding: 22px;
+    text-align: center;
+}
+
+.info-card-value {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.info-card-label {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* Блок с важной информацией */
+.info-box {
+    background: #fef3c7;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 18px 0;
+    border-left: 5px solid #f59e0b;
+}
+
+.info-box-title {
+    font-weight: 600;
+    color: #92400e;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.info-box-title::before {
+    content: '⚠️';
+}
+
+.info-box p {
+    margin: 0;
+    color: #78350f;
+}
+
+/* Способы подачи (табы) */
+.submission-methods {
+    margin: 20px 0;
+}
+
+.method-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.method-tab {
+    padding: 12px 24px;
+    border: 2px solid #e5e7eb;
+    border-radius: 30px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.2s;
+    color: #374151;
+}
+
+.method-tab:hover {
+    border-color: #2154b2;
+    color: #2154b2;
+}
+
+.method-tab.active {
+    background: #2154b2;
+    border-color: #2154b2;
+    color: #fff;
+}
+
+.method-content {
+    display: none;
+    background: #f8fafc;
+    border-radius: 16px;
+    padding: 22px;
+}
+
+.method-content.active {
+    display: block;
+}
+
+.method-content h4 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 12px 0;
+    color: #1e293b;
+}
+
+/* Аккордеон */
+.accordion {
+    margin: 20px 0;
+}
+
+.accordion-item {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.accordion-header {
+    padding: 16px 20px;
+    background: #fff;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    color: #1e293b;
+    transition: background 0.2s;
+}
+
+.accordion-header:hover {
+    background: #f8fafc;
+}
+
+.accordion-header::after {
+    content: '+';
+    font-size: 24px;
+    font-weight: 400;
+    color: #2154b2;
+    transition: transform 0.3s;
+}
+
+.accordion-item.active .accordion-header::after {
+    transform: rotate(45deg);
+}
+
+.accordion-content {
+    padding: 0 20px;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    background: #f8fafc;
+}
+
+.accordion-item.active .accordion-content {
+    padding: 15px 20px;
+    max-height: 2000px;
+}
+
+/* Обычные списки */
+.simple-list {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+}
+
+.simple-list li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 10px;
+    color: #374151;
+}
+
+.simple-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #2154b2;
+    font-size: 20px;
+    line-height: 1;
+}
+
+/* CTA блок */
+.cta-box {
+    background: #2154b2;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    color: #fff;
+    margin: 35px 0 0 0;
+}
+
+.cta-box h3 {
+    font-size: 22px;
+    margin: 0 0 10px 0;
+    color: #fff !important;
+}
+
+.cta-box p {
+    font-size: 15px;
+    opacity: 0.9;
+    margin: 0 0 18px 0;
+    color: #fff;
+}
+
+.cta-button {
+    display: inline-block;
+    background: #e53935;
+    color: #fff !important;
+    padding: 15px 35px;
+    border-radius: 15px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: all 0.3s;
+    border: none;
+}
+
+.cta-button:hover {
+    background: #c62828;
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    color: #fff !important;
+}
+
+/* Адаптивность */
+@media (max-width: 1200px) {
+    .article-layout {
+        grid-template-columns: 1fr 280px !important;
+        gap: 30px !important;
+    }
+}
+
+@media (max-width: 980px) {
+    .article-layout {
+        grid-template-columns: 1fr !important;
+        display: block !important;
+    }
+
+    .article-sidebar {
+        display: none !important;
+    }
+
+    .article-toc {
+        display: block;
+    }
+
+    .numbered-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .article-wrapper {
+        padding: 15px 15px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .article-breadcrumbs {
+        font-size: 13px;
+        gap: 6px;
+        margin-bottom: 15px;
+    }
+
+    .article-header {
+        margin-bottom: 20px;
+    }
+
+    .article-title {
+        font-size: 24px;
+        margin-bottom: 8px;
+    }
+
+    .article-intro {
+        font-size: 15px;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+    }
+
+    .article-toc {
+        padding: 20px;
+        margin-bottom: 25px;
+    }
+
+    .article-toc-title {
+        font-size: 15px;
+        margin-bottom: 12px;
+    }
+
+    .article-toc-list li {
+        margin-bottom: 8px;
+    }
+
+    .article-toc-list a {
+        font-size: 13px;
+    }
+
+    .article-section {
+        margin-bottom: 30px;
+    }
+
+    .article-section h2 {
+        font-size: 19px;
+        margin-bottom: 15px;
+        padding-top: 10px;
+    }
+
+    .article-section h3 {
+        font-size: 16px;
+        margin: 20px 0 10px 0;
+    }
+
+    .article-section p {
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+
+    .numbered-cards {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin: 20px 0;
+    }
+
+    .numbered-card {
+        padding: 18px;
+    }
+
+    .numbered-card-number {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
+    .numbered-card h4 {
+        font-size: 15px;
+        margin-bottom: 6px;
+    }
+
+    .numbered-card p {
+        font-size: 13px;
+    }
+
+    .doc-list {
+        margin: 15px 0;
+    }
+
+    .doc-list li {
+        font-size: 13px;
+        padding: 12px 12px 12px 42px;
+        margin-bottom: 8px;
+    }
+
+    .numbered-list {
+        margin: 15px 0;
+    }
+
+    .numbered-list li {
+        font-size: 13px;
+        padding: 12px 12px 12px 48px;
+        margin-bottom: 8px;
+    }
+
+    .numbered-list li::before {
+        font-size: 16px;
+        left: 12px;
+    }
+
+    .info-cards {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin: 20px 0;
+    }
+
+    .info-card {
+        padding: 20px;
+    }
+
+    .info-card-value {
+        font-size: 22px;
+    }
+
+    .info-card-label {
+        font-size: 12px;
+    }
+
+    .steps-container {
+        margin: 20px 0;
+    }
+
+    .step-block {
+        padding: 18px 15px;
+        margin-bottom: 15px;
+    }
+
+    .step-number {
+        font-size: 12px;
+        padding: 5px 12px;
+        margin-bottom: 12px;
+    }
+
+    .step-items {
+        margin-top: 12px;
+    }
+
+    .step-items li {
+        font-size: 13px;
+        padding: 10px 12px 10px 45px;
+        margin-bottom: 6px;
+    }
+
+    .exempt-list,
+    .exclusion-list {
+        margin: 15px 0;
+    }
+
+    .exempt-list li,
+    .exclusion-list li {
+        font-size: 13px;
+        padding: 10px 12px 10px 38px;
+        margin-bottom: 6px;
+    }
+
+    .simple-list {
+        margin: 12px 0;
+    }
+
+    .simple-list li {
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+
+    .info-box {
+        padding: 15px;
+        margin: 15px 0;
+    }
+
+    .submission-methods {
+        margin: 20px 0;
+    }
+
+    .method-tabs {
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 15px;
+    }
+
+    .method-tab {
+        text-align: center;
+        font-size: 13px;
+        padding: 10px 16px;
+    }
+
+    .method-content {
+        padding: 18px 15px;
+    }
+
+    .method-content h4 {
+        font-size: 15px;
+        margin-bottom: 10px;
+    }
+
+    .accordion {
+        margin: 20px 0;
+    }
+
+    .accordion-item {
+        margin-bottom: 8px;
+    }
+
+    .accordion-header {
+        font-size: 14px;
+        padding: 12px 15px;
+    }
+
+    .accordion-content {
+        font-size: 13px;
+    }
+
+    .accordion-item.active .accordion-content {
+        padding: 15px;
+    }
+
+    .cta-box {
+        padding: 25px 18px;
+        margin: 30px 0 0 0;
+        border-radius: 15px;
+    }
+
+    .cta-box h3 {
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+
+    .cta-box p {
+        font-size: 13px;
+        margin-bottom: 18px;
+    }
+
+    .cta-button {
+        font-size: 13px;
+        padding: 11px 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .article-wrapper {
+        padding: 12px 12px;
+        font-size: 14px;
+    }
+
+    .article-breadcrumbs {
+        font-size: 11px;
+        gap: 4px;
+        margin-bottom: 12px;
+    }
+
+    .article-header {
+        margin-bottom: 15px;
+    }
+
+    .article-title {
+        font-size: 20px;
+        margin-bottom: 6px;
+    }
+
+    .article-date {
+        font-size: 12px;
+    }
+
+    .article-intro {
+        font-size: 14px;
+        margin-bottom: 15px;
+        padding-bottom: 12px;
+    }
+
+    .article-toc {
+        padding: 15px 12px;
+        margin-bottom: 20px;
+    }
+
+    .article-toc-title {
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .article-toc-list li {
+        margin-bottom: 6px;
+    }
+
+    .article-toc-list a {
+        font-size: 12px;
+        padding: 3px 0;
+    }
+
+    .article-section {
+        margin-bottom: 25px;
+    }
+
+    .article-section h2 {
+        font-size: 17px;
+        margin-bottom: 12px;
+        padding-top: 8px;
+    }
+
+    .article-section h3 {
+        font-size: 15px;
+        margin: 15px 0 8px 0;
+    }
+
+    .article-section p {
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+
+    .numbered-cards {
+        gap: 10px;
+        margin: 15px 0;
+    }
+
+    .numbered-card {
+        padding: 15px;
+    }
+
+    .numbered-card-number {
+        font-size: 22px;
+        margin-bottom: 8px;
+    }
+
+    .numbered-card h4 {
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+
+    .numbered-card p {
+        font-size: 12px;
+    }
+
+    .doc-list {
+        margin: 12px 0;
+    }
+
+    .doc-list li {
+        font-size: 12px;
+        padding: 10px 10px 10px 38px;
+        margin-bottom: 6px;
+    }
+
+    .doc-list li::before {
+        width: 16px;
+        height: 16px;
+        font-size: 9px;
+        left: 10px;
+    }
+
+    .numbered-list {
+        margin: 12px 0;
+    }
+
+    .numbered-list li {
+        font-size: 12px;
+        padding: 10px 10px 10px 42px;
+        margin-bottom: 6px;
+    }
+
+    .numbered-list li::before {
+        font-size: 14px;
+        left: 10px;
+    }
+
+    .info-cards {
+        gap: 10px;
+        margin: 15px 0;
+    }
+
+    .info-card {
+        padding: 15px;
+    }
+
+    .info-card-value {
+        font-size: 20px;
+        margin-bottom: 6px;
+    }
+
+    .info-card-label {
+        font-size: 11px;
+    }
+
+    .steps-container {
+        margin: 15px 0;
+    }
+
+    .step-block {
+        padding: 15px 12px;
+        margin-bottom: 12px;
+    }
+
+    .step-number {
+        font-size: 11px;
+        padding: 4px 10px;
+        margin-bottom: 10px;
+    }
+
+    .step-items {
+        margin-top: 10px;
+    }
+
+    .step-items li {
+        font-size: 12px;
+        padding: 8px 10px 8px 40px;
+        margin-bottom: 5px;
+    }
+
+    .step-items li::before {
+        width: 24px;
+        height: 24px;
+        font-size: 11px;
+        left: 10px;
+    }
+
+    .exempt-list,
+    .exclusion-list {
+        margin: 12px 0;
+    }
+
+    .exempt-list li,
+    .exclusion-list li {
+        font-size: 12px;
+        padding: 8px 10px 8px 32px;
+        margin-bottom: 5px;
+    }
+
+    .simple-list {
+        margin: 10px 0;
+    }
+
+    .simple-list li {
+        font-size: 13px;
+        margin-bottom: 6px;
+        padding-left: 20px;
+    }
+
+    .info-box {
+        padding: 12px;
+        margin: 12px 0;
+    }
+
+    .info-box-title {
+        font-size: 13px;
+        margin-bottom: 6px;
+    }
+
+    .info-box p {
+        font-size: 12px;
+    }
+
+    .submission-methods {
+        margin: 15px 0;
+    }
+
+    .method-tabs {
+        gap: 6px;
+        margin-bottom: 12px;
+    }
+
+    .method-tab {
+        font-size: 12px;
+        padding: 8px 14px;
+    }
+
+    .method-content {
+        padding: 15px 12px;
+    }
+
+    .method-content h4 {
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .accordion {
+        margin: 15px 0;
+    }
+
+    .accordion-item {
+        margin-bottom: 6px;
+    }
+
+    .accordion-header {
+        font-size: 13px;
+        padding: 10px 12px;
+    }
+
+    .accordion-content {
+        font-size: 12px;
+    }
+
+    .accordion-item.active .accordion-content {
+        padding: 12px;
+    }
+
+    .cta-box {
+        padding: 20px 12px;
+        margin: 25px 0 0 0;
+        border-radius: 12px;
+    }
+
+    .cta-box h3 {
+        font-size: 16px;
+        margin-bottom: 8px;
+    }
+
+    .cta-box p {
+        font-size: 12px;
+        margin-bottom: 15px;
+    }
+
+    .cta-button {
+        font-size: 12px;
+        padding: 10px 20px;
+    }
+}
+
+/* Видеоплеер VK + ссылки на другие платформы */
+.video-block {
+    margin: 25px 0;
+    background: #f8fafc;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+
+.video-player-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; /* 16:9 */
+    background: #000;
+}
+
+.video-player-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.video-platforms {
+    display: flex;
+    gap: 8px;
+    padding: 16px;
+    background: #fff;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.video-platform-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151 !important;
+    transition: all 0.2s;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    text-decoration: none !important;
+}
+
+a.video-platform-btn:hover {
+    border-color: #2154b2;
+    color: #2154b2 !important;
+}
+
+.video-platform-btn.active {
+    background: #2154b2;
+    border-color: #2154b2;
+    color: #fff !important;
+    cursor: default;
+}
+
+.video-platform-btn svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.video-platform-btn.active svg path {
+    fill: #fff;
+}
+
+@media (max-width: 480px) {
+    .video-platforms {
+        padding: 12px;
+        gap: 6px;
+    }
+
+    .video-platform-btn {
+        padding: 8px 12px;
+        font-size: 12px;
+        gap: 6px;
+    }
+
+    .video-platform-btn svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .video-platform-btn span {
+        display: none;
+    }
+}
+
+/* Блок "Полезная информация" */
+.info-portal-block {
+    margin: 40px 0;
+    padding: 40px;
+    background: #e8f4fc;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.info-portal-block a {
+    text-decoration: none !important;
+    color: inherit !important;
+    display: block;
+}
+
+.info-portal-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 28px;
+    background: #fff;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #2154b2;
+    margin-bottom: 20px;
+    border: 1px solid #d4e8f7;
+}
+
+.info-portal-title svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.info-portal-text {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #374151;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+    .info-portal-block {
+        padding: 30px 20px;
+    }
+
+    .info-portal-title {
+        font-size: 16px;
+        padding: 12px 20px;
+        gap: 8px;
+    }
+
+    .info-portal-title svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .info-portal-text {
+        font-size: 14px;
+    }
+}
+
+/* Таблица */
+.article-table-wrapper {
+    margin: 20px 0;
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.article-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    min-width: 400px;
+}
+
+.article-table thead {
+    background: #2154b2;
+    color: #fff;
+}
+
+.article-table th {
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.article-table th:first-child {
+    border-radius: 11px 0 0 0;
+}
+
+.article-table th:last-child {
+    border-radius: 0 11px 0 0;
+}
+
+.article-table tbody tr {
+    border-bottom: 1px solid #e2e8f0;
+    transition: background 0.2s;
+}
+
+.article-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.article-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.article-table td {
+    padding: 14px 16px;
+    color: #374151;
+    vertical-align: top;
+}
+
+.article-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.article-table tbody tr:nth-child(even):hover {
+    background: #f1f5f9;
+}
+
+/* Компактная таблица */
+.article-table.compact th,
+.article-table.compact td {
+    padding: 10px 12px;
+    font-size: 14px;
+}
+
+/* Таблица с выделенным первым столбцом */
+.article-table.first-col-highlight td:first-child {
+    font-weight: 600;
+    color: #1e293b;
+    background: #f8fafc;
+}
+
+@media (max-width: 640px) {
+    .article-table th,
+    .article-table td {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .article-table th {
+        font-size: 12px;
+    }
+}
+
+/* ========== КОНЕЦ CSS ДЛЯ TILDA ========== */
+    </style>
+</head>
+<body>
+
+<!-- ========== НАЧАЛО HTML ДЛЯ TILDA ========== -->
+<!-- Скопируйте весь div.article-wrapper в блок T123 -->
+
+<div class="article-wrapper">
+
+    <!-- Хлебные крошки -->
+    <nav class="article-breadcrumbs">
+        <a href="/">Главная</a>
+        <span>/</span>
+        <a href="/blog">Статьи</a>
+        <span>/</span>
+        <a href="/blog/rvp">Статьи по РВП</a>
+    </nav>
+
+    <!-- Hero баннер (горизонтальный, с акцентной полосой) -->
+    <div class="article-hero hero-horizontal hero-h2">
+        <div class="hero-horizontal-content">
+            <h1>Порядок оформления гражданства РФ</h1>
+            <div class="hero-horizontal-meta">29 мая 2025</div>
+        </div>
+        <div class="hero-horizontal-image">
+            <img src="https://static.tildacdn.com/tild3833-3439-4730-a239-643266656362/preimushchestva_RVP.png" alt="Порядок оформления гражданства РФ">
+        </div>
+    </div>
+
+    <!-- Отступ после hero -->
+    <header class="article-header">
+    </header>
+
+    <!-- Вводный текст -->
+    <div class="article-intro">
+        После того как вы приняли решение о приобретении гражданства Российской Федерации, самый первичный ваш шаг — это определить порядок его оформления и установить, имеются ли у вас правовые основания, которые дадут вам возможность для его приобретения.
+    </div>
+
+    <!-- Двухколоночная структура -->
+    <div class="article-layout">
+
+        <!-- Основной контент -->
+        <div class="article-main">
+
+    <!-- Оглавление (только для мобильных) -->
+    <div class="article-toc">
+        <h2 class="article-toc-title">Содержание</h2>
+        <ul class="article-toc-list">
+            <li><a href="#etap1">Этап 1. Определение оснований</a></li>
+            <li><a href="#etap2">Этап 2. Подготовка документов</a></li>
+            <li><a href="#etap3">Этап 3. Регистрация по месту пребывания</a></li>
+            <li><a href="#etap4">Этап 4. Подача документов на учёт</a></li>
+            <li><a href="#etap5">Этап 5. Медицинский осмотр</a></li>
+            <li><a href="#etap6">Этап 6. Прохождение экзамена</a></li>
+            <li><a href="#etap7">Этап 7. Подача на гражданство</a></li>
+        </ul>
+    </div>
+
+    <!-- Видеоплеер VK + ссылки на другие платформы -->
+    <div class="video-block">
+        <div class="video-player-wrapper">
+            <iframe src="https://vk.com/video_ext.php?oid=-231040703&id=456239019&hd=2" title="Видео ВКонтакте" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen></iframe>
+        </div>
+        <div class="video-platforms">
+            <span class="video-platform-btn active">
+                <svg viewBox="0 0 24 24"><path fill="#0077FF" d="M21.579 6.855c.14-.465 0-.806-.662-.806h-2.193c-.558 0-.813.295-.953.619 0 0-1.115 2.719-2.695 4.482-.51.51-.743.673-1.021.673-.139 0-.341-.163-.341-.628V6.855c0-.558-.161-.806-.627-.806H9.642c-.348 0-.558.259-.558.504 0 .528.79.65.871 2.138v3.228c0 .707-.128.836-.407.836-.743 0-2.551-2.729-3.624-5.852-.209-.606-.42-.848-.98-.848H2.752c-.627 0-.752.295-.752.619 0 .582.743 3.462 3.461 7.271 1.812 2.601 4.363 4.011 6.687 4.011 1.393 0 1.565-.313 1.565-.852v-1.97c0-.627.132-.752.574-.752.325 0 .882.163 2.183 1.417 1.486 1.486 1.732 2.153 2.568 2.153h2.193c.627 0 .94-.313.759-.932-.198-.615-.907-1.51-1.849-2.569-.51-.604-1.276-1.254-1.508-1.579-.325-.418-.232-.604 0-.976 0 0 2.672-3.763 2.95-5.04z"/></svg>
+                <span>ВКонтакте</span>
+            </span>
+            <a href="https://www.youtube.com/watch?v=0XLjP23hmXU" target="_blank" rel="noopener noreferrer" class="video-platform-btn">
+                <svg viewBox="0 0 24 24"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                <span>YouTube</span>
+            </a>
+            <a href="https://rutube.ru/video/9b01482c2b9e36dd7b87a4fd8eb1d049/" target="_blank" rel="noopener noreferrer" class="video-platform-btn">
+                <svg viewBox="0 0 24 24"><path fill="#000" d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 12.533l-7.773 4.493c-.5.289-1.121-.072-1.121-.649V7.623c0-.577.621-.938 1.121-.649l7.773 4.493a.75.75 0 0 1 0 1.299v-.133z"/></svg>
+                <span>Rutube</span>
+            </a>
+            <a href="https://dzen.ru/video/watch/68a5ae94c56a912fd2aac231" target="_blank" rel="noopener noreferrer" class="video-platform-btn">
+                <svg viewBox="0 0 24 24"><path fill="#000" d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 3.6c4.638 0 8.4 3.762 8.4 8.4s-3.762 8.4-8.4 8.4-8.4-3.762-8.4-8.4S7.362 3.6 12 3.6zm-1.2 4.8v7.2l6-3.6-6-3.6z"/></svg>
+                <span>Дзен</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Этап 1: Определение оснований -->
+    <section class="article-section" id="etap1">
+        <h2>Этап 1. Определение оснований для оформления гражданства РФ</h2>
+        <p>После того как вы приняли решение о приобретении гражданства Российской Федерации, самый первичный ваш шаг — это определить порядок его оформления и установить, имеются ли у вас правовые основания, которые дадут вам возможность для его приобретения.</p>
+
+        <p>Основания для оформления гражданства РФ приведены ниже:</p>
+
+        <ol class="numbered-list">
+            <li><strong>По рождению.</strong> Если один из родителей является гражданином РФ, ребенок может получить гражданство.</li>
+            <li><strong>По браку.</strong> Супруги граждан РФ могут подать заявление на гражданство после 3 лет брака (или 1 года, если есть общий ребенок).</li>
+            <li><strong>Носитель русского языка.</strong> Лица, признанные носителями русского языка, могут подать заявление на гражданство в упрощённом порядке.</li>
+            <li><strong>По родству.</strong> Если близкий родственник (родитель, бабушка/дедушка) является гражданином РФ.</li>
+            <li><strong>Беженцы или вынужденные переселенцы.</strong></li>
+            <li><strong>Программа переселения соотечественников.</strong> Для тех, кто участвует в этой государственной программе.</li>
+            <li><strong>Общий порядок.</strong> Для иностранных граждан, проживающих в РФ 5 лет по виду на жительство.</li>
+        </ol>
+
+        <p>После как вы определились с основаниями, необходимо собрать перечень документов, которые вы должны будете предоставить для оформления. Список документов определяется в зависимости от программы (оснований) для приобретения гражданства.</p>
+    </section>
+
+    <!-- Этап 2: Подготовка документов -->
+    <section class="article-section" id="etap2">
+        <h2>Этап 2. Подготовка необходимых документов для оформления гражданства РФ</h2>
+        <p>Перечень необходимых документов следующий:</p>
+
+        <ul class="doc-list">
+            <li>Заявление о приёме в гражданство (в 2 экземплярах). Заполняется без ошибок, помарок и сокращений.</li>
+            <li>Паспорт иностранного гражданина с нотариально заверенным переводом.</li>
+            <li>Вид на жительство (ВНЖ).</li>
+            <li>Свидетельство о рождении.</li>
+            <li>Свидетельство о браке/расторжении брака (если применимо).</li>
+            <li>Документы, подтверждающие основание для приёма в гражданство (например, свидетельство о рождении родителя-гражданина РФ, свидетельство о браке с гражданином РФ, статус НРЯ и т.д.).</li>
+            <li>Подтверждение дохода: справка 2-НДФЛ, или выписка с банковского счета, налоговая декларация.</li>
+            <li>Сертификат о знании русского языка, истории России и основ законодательства РФ. (От него освобождены некоторые категории: мужчины старше 65 лет, женщины старше 60 лет, носители русского языка).</li>
+            <li>Квитанция об оплате госпошлины (на 2025 год — 3500 рублей).</li>
+            <li>Фотографии (3×4 см, матовые).</li>
+            <li>Документ об отказе от имеющегося гражданства (если это требуется по закону вашей страны или международному договору). Для многих стран отказ не требуется, достаточно уведомить органы РФ о наличии второго гражданства.</li>
+        </ul>
+
+        <div class="info-box">
+            <div class="info-box-title">Важно</div>
+            <p>Все документы на иностранном языке должны быть переведены на русский и нотариально заверены. Многие документы, приведённые в списке, вы оформляете уже находясь на территории России, после того как организовали свой переезд в тот субъект страны, который определили для себя.</p>
+        </div>
+    </section>
+
+    <!-- Этап 3: Регистрация по месту пребывания -->
+    <section class="article-section" id="etap3">
+        <h2>Этап 3. Регистрация по месту пребывания</h2>
+        <p>После того, как вы пересекли границу и въехали в Россию, вы обязаны встать на регистрационный учёт. Сроки постановки на учёт определяются в зависимости от вашего гражданства.</p>
+
+        <div class="info-cards">
+            <div class="info-card">
+                <div class="info-card-value">30 дней</div>
+                <div class="info-card-label">Для граждан ЕАЭС (Армения, Беларусь, Казахстан, Кыргызстан)</div>
+            </div>
+            <div class="info-card">
+                <div class="info-card-value">7 рабочих дней</div>
+                <div class="info-card-label">Для граждан стран с безвизовым порядком</div>
+            </div>
+        </div>
+
+        <p>Оформить регистрацию иностранному гражданину должна принимающая сторона. Это может быть:</p>
+
+        <ul class="simple-list">
+            <li>Работодатель (если иностранец официально трудоустроен)</li>
+            <li>Арендодатель (если иностранец снимает жильё)</li>
+            <li>Родственники или друзья, у которых он проживает</li>
+        </ul>
+
+        <div class="info-box">
+            <div class="info-box-title">Обратите внимание</div>
+            <p>Если иностранный гражданин останавливается в гостинице, хостеле или санатории, администрация этих заведений сама ставит его на учёт в течение суток. Важно, что сам иностранец не может подать документы на регистрацию — это обязанность принимающей стороны.</p>
+        </div>
+
+        <h3>Шаг 1. Собрать основной пакет документов для временной регистрации</h3>
+
+        <ul class="doc-list">
+            <li>Заявление о регистрации по месту пребывания. Заполняется, как правило, на месте или заранее.</li>
+            <li>Документ, удостоверяющий личность: национальный паспорт страны исхода (с нотариально заверенным переводом на русский язык).</li>
+            <li>ИЛИ Свидетельство участника Государственной программы по оказанию содействия добровольному переселению в РФ соотечественников («удостоверение переселенца»).</li>
+            <li>Документ, являющийся основанием для вселения (договор найма, заявление собственника, свидетельство о праве собственности).</li>
+            <li>Миграционная карта с отметкой о въезде в РФ. Очень важный документ — не теряйте её!</li>
+        </ul>
+
+        <div class="info-box">
+            <div class="info-box-title">Важно</div>
+            <p>Собственник жилья, который предоставляет вам регистрацию, также должен предоставить: свой паспорт РФ и документ, подтверждающий право собственности на жильё (свидетельство или выписку из ЕГРН). После оформления вам выдадут свидетельство о регистрации по месту пребывания — это отдельный бланк, который вкладывается в ваше удостоверение переселенца или паспорт.</p>
+        </div>
+    </section>
+
+    <!-- Этап 4: Подача документов на регистрационный учёт -->
+    <section class="article-section" id="etap4">
+        <h2>Этап 4. Подача документов для постановки на регистрационный учёт</h2>
+
+        <div class="submission-methods">
+            <div class="method-tabs">
+                <button type="button" class="method-tab active" data-tab="personal">Лично в МВД</button>
+                <button type="button" class="method-tab" data-tab="online">Через Госуслуги</button>
+            </div>
+
+            <div class="method-content active" id="personal">
+                <h4>Отдел по вопросам миграции МВД России</h4>
+                <p>Это прямое обращение в территориальный орган Главного управления по вопросам миграции (ГУВМ) МВД России. Документы подаёт собственник жилья лично или вы, но только в присутствии собственника. Без собственника подать документы не получится (если у вас нет нотариально заверенной доверенности от собственника).</p>
+
+                <ol class="step-items">
+                    <li>Прийти в отдел МВД в приёмные часы (часто выделены специальные часы для миграционного учёта).</li>
+                    <li>Передать инспектору пакет документов.</li>
+                    <li>Инспектор сразу же проставляет отметку о приёме уведомления на отрывной части бланка.</li>
+                </ol>
+            </div>
+
+            <div class="method-content" id="online">
+                <h4>Портал Государственных Услуг (Gosuslugi.ru)</h4>
+                <p>Электронный способ, который становится всё популярнее. Документы подаёт собственник жилья, имеющий подтверждённую учётную запись на портале.</p>
+
+                <ol class="step-items">
+                    <li>Собственник заходит в свой личный кабинет на gosuslugi.ru.</li>
+                    <li>Находит услугу «Приём уведомлений о прибытии иностранного гражданина в место пребывания».</li>
+                    <li>Заполняет электронную форму уведомления, загружает сканы документов.</li>
+                    <li>После проверки заявления в личный кабинет приходит уведомление о принятии уведомления на учёт.</li>
+                </ol>
+
+                <div class="info-box">
+                    <div class="info-box-title">Важно</div>
+                    <p>Отрывную часть бланка с отметкой можно получить лично в МВД или почтовым отправлением. Процедура может немного отличаться в разных регионах.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Этап 5: Медицинский осмотр -->
+    <section class="article-section" id="etap5">
+        <h2>Этап 5. Медицинский осмотр</h2>
+        <p>Для оформления необходимо получить следующие медицинские документы:</p>
+
+        <ul class="doc-list">
+            <li>Заключение врача-нарколога</li>
+            <li>Заключение врача-фтизиатра (о том, что вы не больны туберкулёзом)</li>
+            <li>Сертификат об отсутствии ВИЧ-инфекции</li>
+        </ul>
+
+        <div class="steps-container">
+            <div class="step-block">
+                <span class="step-number">Шаг 1</span>
+                <h3>Документы для медосмотра</h3>
+                <ul class="doc-list">
+                    <li>Паспорт с нотариальным переводом (если он иностранный) + его копия</li>
+                    <li>Действующая миграционная карта + копия</li>
+                    <li>Действующая регистрация по месту пребывания + копия</li>
+                    <li>Фотографии (как на паспорт, обычно 3×4 см)</li>
+                    <li>Для мужчин может потребоваться военный билет (или его аналог с переводом)</li>
+                </ul>
+            </div>
+
+            <div class="step-block">
+                <span class="step-number">Шаг 2</span>
+                <h3>Где и как получить медицинские справки</h3>
+                <p>Пройти медицинское освидетельствование для оформления ВНЖ/Гражданства вы можете только в уполномоченном государственном медицинском учреждении, т.е. если оно аккредитовано при МВД субъекта, в котором вы проживаете.</p>
+                <p>Пройти медицинское освидетельствование в любой поликлинике, больнице или платной клинике нельзя. Рекомендуется проходить медицинское освидетельствование непосредственно в Миграционном центре, где вы будете далее подавать документы на оформление.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Этап 6: Прохождение экзамена -->
+    <section class="article-section" id="etap6">
+        <h2>Этап 6. Прохождение комплексного экзамена на знание русского языка, истории и основ законодательства РФ</h2>
+
+        <h3>Шаг 1. Определить, необходимо ли вам проходить экзамен</h3>
+        <p>Экзамен требуется для получения Разрешения на временное проживание (РВП) и Вида на жительство (ВНЖ). Что касается непосредственно гражданства, экзамен нужен тем, кто проходит общий порядок получения гражданства.</p>
+
+        <h3>Кто не должен сдавать экзамен:</h3>
+        <ul class="exempt-list">
+            <li>Участники Государственной программы по переселению соотечественников</li>
+            <li>Носители русского языка (НРЯ)</li>
+            <li>Ветераны ВОВ, имевшие гражданство СССР и проживающие в России</li>
+            <li>Недееспособные лица, дети, лица с ограниченными возможностями здоровья</li>
+            <li>Лица, достигшие возраста 65 лет (мужчины) и 60 лет (женщины)</li>
+            <li>Высококвалифицированные специалисты и члены их семей</li>
+            <li>Граждане Беларуси, Казахстана, Кыргызстана (в рамках четырёхстороннего соглашения)</li>
+            <li>Выпускники образовательных учреждений РФ или СССР (после 1991 года), имеющие дипломы государственного образца</li>
+        </ul>
+
+        <h3>Исключения — кому требуется сертификат:</h3>
+        <ul class="exclusion-list">
+            <li>Супруги российских граждан, состоящие в браке более 3 лет</li>
+            <li>Нетрудоспособные родители совершеннолетних дееспособных детей-граждан РФ</li>
+            <li>Несовершеннолетние дети (их родители-иностранцы предоставляют свой сертификат)</li>
+            <li>Лица, имеющие ребёнка — гражданина РФ (второй родитель умер, лишён прав)</li>
+        </ul>
+
+        <!-- Аккордеон -->
+        <div class="accordion">
+            <div class="accordion-item">
+                <div class="accordion-header">Какие документы заменяют экзамен?</div>
+                <div class="accordion-content">
+                    <ul class="simple-list">
+                        <li>Документ об образовании (аттестат или диплом), выданный на территории СССР до 1 сентября 1991 г.</li>
+                        <li>Документ об образовании, выданный на территории РФ после 1 сентября 1991 г.</li>
+                        <li>Документ об образовании, выданный на территории государства, в котором русский язык является одним из государственных (например, Беларусь)</li>
+                        <li>Решение комиссии о признании вас носителем русского языка (НРЯ)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header">Шаг 2. Документы для прохождения экзамена</div>
+                <div class="accordion-content">
+                    <ul class="doc-list">
+                        <li>Оригинал и копия паспорта (с нотариальным переводом на русский язык, если в нём нет кириллицы)</li>
+                        <li>Копия миграционной карты</li>
+                        <li>Копия вида на жительство (ВНЖ) или разрешения на временное проживание (РВП), если они у вас есть</li>
+                        <li>Копия временной регистрации</li>
+                    </ul>
+                    <p>Для прохождения экзамена вам нужно найти организацию с действующей лицензией на проведение тестирования. После успешной сдачи через несколько дней (обычно 3-7 рабочих дней) вы получите сертификат государственного образца.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Этап 7: Подача на гражданство и получение паспорта -->
+    <section class="article-section" id="etap7">
+        <h2>Этап 7. Подача документов на получение гражданства РФ и получение паспорта гражданина РФ</h2>
+        <p>Самый важный этап всего пути оформления — это подача документов на оформление гражданства РФ. После того как все документы собраны, вам необходимо записаться на личный приём в ГУВМ МВД того региона, где вы проживаете. Записаться можно лично или на Портале Государственных Услуг (Gosuslugi.ru).</p>
+
+        <p>После чего инспектор проверит комплектность и правильность заполнения ваших документов. Если же вы подаёте документы онлайн, вас пригласят лично для проверки. При успешной подаче вам выдадут справку о приёме заявления.</p>
+
+        <div class="info-box">
+            <div class="info-box-title">Отслеживание статуса</div>
+            <p>Отслеживать статус заявления можно через онлайн-сервис МВД «Проверка готовности гражданства РФ» по данным вашей справки.</p>
+        </div>
+
+        <div class="info-cards">
+            <div class="info-card">
+                <div class="info-card-value">До 6 месяцев</div>
+                <div class="info-card-label">Срок рассмотрения по упрощённой схеме</div>
+            </div>
+            <div class="info-card">
+                <div class="info-card-value">До 1 года</div>
+                <div class="info-card-label">Срок рассмотрения по общей схеме</div>
+            </div>
+        </div>
+
+        <h3>Сравнение способов получения гражданства</h3>
+        <div class="article-table-wrapper">
+            <table class="article-table">
+                <thead>
+                    <tr>
+                        <th>Способ</th>
+                        <th>Срок рассмотрения</th>
+                        <th>Госпошлина</th>
+                        <th>Особенности</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Общий порядок</td>
+                        <td>До 1 года</td>
+                        <td>3 500 ₽</td>
+                        <td>Требуется проживание 5 лет по ВНЖ</td>
+                    </tr>
+                    <tr>
+                        <td>Упрощённый порядок</td>
+                        <td>До 6 месяцев</td>
+                        <td>3 500 ₽</td>
+                        <td>Наличие оснований (брак, родители-граждане РФ)</td>
+                    </tr>
+                    <tr>
+                        <td>Программа переселения</td>
+                        <td>До 3 месяцев</td>
+                        <td>Бесплатно</td>
+                        <td>Только для соотечественников</td>
+                    </tr>
+                    <tr>
+                        <td>Носитель русского языка</td>
+                        <td>До 3 месяцев</td>
+                        <td>3 500 ₽</td>
+                        <td>Требуется сдача экзамена на НРЯ</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>После уведомления о положительном решении вас пригласят на церемонию принесения Присяги. Это обязательная процедура, после неё решение о приёме в гражданство вступает в силу, и вам выдадут свидетельство о приобретении гражданства. С этим свидетельством вы обращаетесь в МВД для оформления внутреннего паспорта гражданина РФ.</p>
+
+        <div class="info-box">
+            <div class="info-box-title">Обратите внимание</div>
+            <p>От присяги освобождаются лица до 18 лет.</p>
+        </div>
+    </section>
+
+    <!-- CTA блок -->
+    <div class="cta-box">
+        <h3>Не знаете с чего начать?</h3>
+        <p>Оставьте заявку на бесплатную консультацию</p>
+        <a href="#" class="cta-button">Заказать консультацию</a>
+    </div>
+
+    <!-- Блок "Полезная информация" -->
+    <div class="info-portal-block">
+        <a href="https://migra-pro.com/informaciya" target="_blank" rel="noopener noreferrer">
+            <div class="info-portal-title">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7.5 12L10.5 15L16.5 9M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="#2154b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Полезная информация
+            </div>
+            <p class="info-portal-text">
+                Здесь вы найдете ответы на наиболее распространенные вопросы<br>
+                на темы получения РВП, ВНЖ и гражданства России,<br>
+                ознакомитесь с подробными статьями и инструкциями,<br>
+                а так же получите информацию о свежих новостях и изменениях<br>
+                в Российском миграционном законодательстве.
+            </p>
+        </a>
+    </div>
+
+        </div><!-- /.article-main -->
+
+        <!-- Сайдбар -->
+        <aside class="article-sidebar">
+
+            <!-- Содержание в сайдбаре -->
+            <div class="sidebar-toc">
+                <div class="sidebar-toc-title">Содержание</div>
+                <div class="sidebar-toc-content">
+                    <ul class="sidebar-toc-list">
+                        <li><a href="#etap1">Этап 1. Определение оснований</a></li>
+                        <li><a href="#etap2">Этап 2. Подготовка документов</a></li>
+                        <li><a href="#etap3">Этап 3. Регистрация по месту пребывания</a></li>
+                        <li><a href="#etap4">Этап 4. Подача документов на учёт</a></li>
+                        <li><a href="#etap5">Этап 5. Медицинский осмотр</a></li>
+                        <li><a href="#etap6">Этап 6. Прохождение экзамена</a></li>
+                        <li><a href="#etap7">Этап 7. Подача на гражданство</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Форма в сайдбаре (изначально свёрнута) -->
+            <div class="sidebar-form collapsed">
+                <div class="sidebar-form-header">
+                    <h3 class="sidebar-form-title">Есть вопрос<br>по этой теме?</h3>
+                    <div class="sidebar-form-arrow"></div>
+                </div>
+                <div class="sidebar-form-content">
+                    <p class="sidebar-form-text">Получите персональный ответ от ведущего юриста бесплатно</p>
+                    <a href="#cons" class="article-sidebar-btn">Заказать консультацию</a>
+                </div>
+            </div>
+
+        </aside><!-- /.article-sidebar -->
+
+    </div><!-- /.article-layout -->
+
+</div>
+
+<!-- ========== КОНЕЦ HTML ДЛЯ TILDA ========== -->
+
+<script>
+/* ========== НАЧАЛО JS ДЛЯ TILDA ========== */
+/* Скопируйте этот JS в настройки блока T123 */
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    // Табы способов подачи
+    const methodTabs = document.querySelectorAll('.method-tab');
+    const methodContents = document.querySelectorAll('.method-content');
+
+    methodTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            const tabId = this.getAttribute('data-tab');
+
+            methodTabs.forEach(t => t.classList.remove('active'));
+            methodContents.forEach(c => c.classList.remove('active'));
+
+            this.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        });
+    });
+
+    // Аккордеон
+    const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+    accordionHeaders.forEach(header => {
+        header.addEventListener('click', function() {
+            const item = this.parentElement;
+            item.classList.toggle('active');
+        });
+    });
+
+    // Плавная прокрутка для оглавления (мобильное и сайдбар)
+    const allTocLinks = document.querySelectorAll('.article-toc-list a, .sidebar-toc-list a');
+
+    allTocLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+
+            if (targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Сворачивание/разворачивание содержания в сайдбаре
+    const sidebarTocTitle = document.querySelector('.sidebar-toc-title');
+    if (sidebarTocTitle) {
+        sidebarTocTitle.addEventListener('click', function() {
+            this.closest('.sidebar-toc').classList.toggle('collapsed');
+        });
+    }
+
+    // Сворачивание/разворачивание формы в сайдбаре
+    const sidebarFormHeader = document.querySelector('.sidebar-form-header');
+    if (sidebarFormHeader) {
+        sidebarFormHeader.addEventListener('click', function() {
+            this.closest('.sidebar-form').classList.toggle('collapsed');
+        });
+    }
+
+    // Подсветка активного пункта меню при скролле
+    const sections = document.querySelectorAll('.article-section[id]');
+    const sidebarLinks = document.querySelectorAll('.sidebar-toc-list a');
+
+    if (sections.length && sidebarLinks.length) {
+        window.addEventListener('scroll', function() {
+            let current = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            sidebarLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    }
+
+    // Sticky сайдбар для Tilda (JavaScript fallback)
+    const sidebar = document.querySelector('.article-sidebar');
+    const articleLayout = document.querySelector('.article-layout');
+
+    function getHeaderHeight() {
+        // Высота шапки Tilda в зависимости от ширины экрана
+        if (window.innerWidth >= 1200) {
+            return 175;
+        } else if (window.innerWidth >= 980) {
+            return 145;
+        }
+        return 0;
+    }
+
+    let sidebarInitialLeft = 0;
+    let sidebarWidth = 0;
+    let isFixed = false;
+
+    function initStickySidebar() {
+        if (!sidebar || !articleLayout || window.innerWidth <= 980) {
+            // Сброс стилей на мобильных
+            if (sidebar) {
+                sidebar.style.position = '';
+                sidebar.style.top = '';
+                sidebar.style.width = '';
+                sidebar.style.left = '';
+            }
+            return;
+        }
+
+        // Сбрасываем стили для точного измерения
+        sidebar.style.position = '';
+        sidebar.style.top = '';
+        sidebar.style.width = '';
+        sidebar.style.left = '';
+        sidebar.style.right = '';
+        isFixed = false;
+
+        // Измеряем сразу
+        const sidebarRect = sidebar.getBoundingClientRect();
+        if (sidebarRect.width > 0) {
+            sidebarInitialLeft = sidebarRect.left + window.scrollX;
+            sidebarWidth = sidebarRect.width;
+        } else {
+            // Fallback на CSS значение
+            sidebarWidth = 320;
+            sidebarInitialLeft = articleLayout.getBoundingClientRect().right - 320 + window.scrollX;
+        }
+
+        // Ждём перерисовки для уточнения и применяем скролл
+        requestAnimationFrame(function() {
+            const rect = sidebar.getBoundingClientRect();
+            if (rect.width > 0 && !isFixed) {
+                sidebarInitialLeft = rect.left + window.scrollX;
+                sidebarWidth = rect.width;
+            }
+            handleScroll();
+        });
+    }
+
+    function handleScroll() {
+        if (!sidebar || !articleLayout || window.innerWidth <= 980) return;
+
+        // Если ширина не установлена - измеряем сейчас
+        if (!sidebarWidth) {
+            sidebarWidth = 320; // fallback
+        }
+
+        const layoutRect = articleLayout.getBoundingClientRect();
+        const sidebarHeight = sidebar.offsetHeight;
+        const headerHeight = getHeaderHeight();
+        const topOffset = headerHeight + 20;
+
+        // Когда layout уходит выше экрана - фиксируем сайдбар
+        if (layoutRect.top < topOffset) {
+            // Проверяем, не достигли ли конца layout
+            if (layoutRect.bottom > sidebarHeight + topOffset + 20) {
+                if (!isFixed) {
+                    // Запоминаем текущую left позицию перед фиксацией
+                    const currentRect = sidebar.getBoundingClientRect();
+                    if (currentRect.width > 0) {
+                        sidebarInitialLeft = currentRect.left;
+                        sidebarWidth = currentRect.width;
+                    }
+                }
+                sidebar.style.position = 'fixed';
+                sidebar.style.top = topOffset + 'px';
+                sidebar.style.width = sidebarWidth + 'px';
+                sidebar.style.left = sidebarInitialLeft + 'px';
+                isFixed = true;
+            } else {
+                // Остановка у нижней границы
+                sidebar.style.position = 'absolute';
+                sidebar.style.top = (articleLayout.offsetHeight - sidebarHeight - 20) + 'px';
+                sidebar.style.width = sidebarWidth + 'px';
+                sidebar.style.left = 'auto';
+                sidebar.style.right = '0';
+                isFixed = false;
+            }
+        } else {
+            // Обычное положение
+            sidebar.style.position = '';
+            sidebar.style.top = '';
+            sidebar.style.width = '';
+            sidebar.style.left = '';
+            isFixed = false;
+        }
+    }
+
+    // Инициализация
+    initStickySidebar();
+    window.addEventListener('scroll', handleScroll);
+
+    // Переинициализация при ресайзе
+    let resizeTimeout;
+    window.addEventListener('resize', function() {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(function() {
+            // Сброс стилей перед переинициализацией
+            if (sidebar) {
+                sidebar.style.position = '';
+                sidebar.style.top = '';
+                sidebar.style.width = '';
+                sidebar.style.left = '';
+                isFixed = false;
+            }
+            initStickySidebar();
+        }, 100);
+    });
+
+});
+
+/* ========== КОНЕЦ JS ДЛЯ TILDA ========== */
+</script>
+
+</body>
+</html>
