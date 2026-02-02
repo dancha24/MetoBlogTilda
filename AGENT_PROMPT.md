@@ -84,6 +84,9 @@
         <!-- Основной контент -->
         <div class="article-main">
 
+            <!-- Скрываемая часть статьи -->
+            <div class="article-content collapsed">
+
             <!-- Оглавление для мобильных -->
             <div class="article-toc">
                 <h2 class="article-toc-title">Содержание</h2>
@@ -102,14 +105,21 @@
 
             <!-- Добавляй секции по тексту статьи -->
 
-            <!-- CTA блок -->
+            <!-- Оверлей "Читать полностью" (в конце скрываемой части) -->
+            <div class="article-expand-overlay">
+                <button type="button" class="article-expand-btn">Читать полностью</button>
+            </div>
+
+            </div><!-- /.article-content -->
+
+            <!-- CTA блок (ВСЕГДА виден) -->
             <div class="cta-box">
                 <h3>Не знаете с чего начать?</h3>
                 <p>Оставьте заявку на бесплатную консультацию</p>
                 <a href="#" class="cta-button">Заказать консультацию</a>
             </div>
 
-            <!-- Блок "Полезная информация" (ВСЕГДА в конце) -->
+            <!-- Блок "Полезная информация" (ВСЕГДА виден, в конце) -->
             <div class="info-portal-block">
                 <a href="https://migra-pro.com/informaciya" target="_blank" rel="noopener noreferrer">
                     <div class="info-portal-title">
@@ -125,7 +135,7 @@
         <!-- Сайдбар -->
         <aside class="article-sidebar">
 
-            <div class="sidebar-toc">
+            <div class="sidebar-toc collapsed">
                 <div class="sidebar-toc-title">Содержание</div>
                 <div class="sidebar-toc-content">
                     <ul class="sidebar-toc-list">
@@ -513,9 +523,12 @@
 - [ ] Hero-баннер с заголовком, датой и изображением
 - [ ] Вводный текст есть
 - [ ] Видео (если есть) — блок video-block с правильными ссылками
-- [ ] Оглавление содержит все секции (article-toc и sidebar-toc)
+- [ ] Оглавление содержит все секции (article-toc и sidebar-toc collapsed)
 - [ ] id секций совпадают с href в оглавлении
-- [ ] Все секции внутри `<div class="article-main">`
+- [ ] **article-content имеет класс `collapsed`** (скрываемая часть статьи)
+- [ ] **Оверлей "Читать полностью"** добавлен в конце `article-content`
+- [ ] Все секции внутри `<div class="article-content collapsed">`
+- [ ] CTA блок и "Полезная информация" СНАРУЖИ `article-content` (всегда видны)
 - [ ] Таблицы (если есть) обёрнуты в article-table-wrapper
 - [ ] CTA блок перед блоком "Полезная информация"
 - [ ] Блок "Полезная информация" ВСЕГДА в конце article-main (ссылка на migra-pro.com/informaciya)

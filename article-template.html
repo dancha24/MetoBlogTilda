@@ -1,23 +1,23 @@
+<!--
+=====================================================
+ИНСТРУКЦИЯ ПО ИСПОЛЬЗОВАНИЮ В TILDA:
+=====================================================
+1. Добавьте блок T123 (HTML-код) на страницу
+2. Скопируйте CSS (между метками НАЧАЛО CSS и КОНЕЦ CSS) в раздел CSS блока
+3. Скопируйте HTML (весь div.article-wrapper) в раздел HTML
+4. Скопируйте JS (между метками НАЧАЛО JS и КОНЕЦ JS) в раздел JS
+5. Замените контент на свой по образцу
+=====================================================
+-->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Шаблон статьи для Tilda</title>
-    <!--
-    =====================================================
-    ИНСТРУКЦИЯ ПО ИСПОЛЬЗОВАНИЮ В TILDA:
-    =====================================================
-    1. Добавьте блок T123 (HTML-код) на страницу
-    2. Скопируйте CSS (между тегами <style>) в раздел CSS блока
-    3. Скопируйте HTML (содержимое <div class="article-wrapper">) в раздел HTML
-    4. Скопируйте JS (между тегами <script>) в раздел JS
-    5. Замените контент на свой по образцу
-    =====================================================
-    -->
+
+<!-- ========== НАЧАЛО CSS ДЛЯ TILDA ========== -->
     <style>
-/* ========== НАЧАЛО CSS ДЛЯ TILDA ========== */
-/* Скопируйте этот CSS в настройки блока T123 */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
@@ -84,6 +84,75 @@
     grid-row: 1;
     margin-bottom: 0 !important;
     padding-bottom: 0 !important;
+}
+
+/* Обёртка для скрываемого контента */
+.article-content {
+    position: relative;
+}
+
+/* Свёрнутое состояние контента */
+.article-content.collapsed {
+    max-height: 1200px;
+    overflow: hidden;
+}
+
+/* Оверлей с градиентом и кнопкой "Читать полностью" */
+.article-expand-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 300px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 30%, rgba(255,255,255,1) 70%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding-bottom: 30px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.article-content:not(.collapsed) .article-expand-overlay {
+    display: none;
+}
+
+.article-expand-btn {
+    pointer-events: auto;
+    background: transparent;
+    color: #1a1a1a;
+    border: 1px solid #d1d5db;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 400;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.article-expand-btn:hover {
+    border-color: #9ca3af;
+    background: rgba(0,0,0,0.02);
+}
+
+.article-expand-btn:active {
+    background: rgba(0,0,0,0.05);
+}
+
+@media (max-width: 640px) {
+    .article-content.collapsed {
+        max-height: 800px;
+    }
+    
+    .article-expand-overlay {
+        height: 250px;
+    }
+    
+    .article-expand-btn {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
 }
 
 /* Сайдбар */
@@ -1810,15 +1879,16 @@ a.video-platform-btn:hover {
         font-size: 12px;
     }
 }
-
-/* ========== КОНЕЦ CSS ДЛЯ TILDA ========== */
     </style>
+<!-- ========== КОНЕЦ CSS ДЛЯ TILDA ========== -->
+
 </head>
 <body>
 
-<!-- ========== НАЧАЛО HTML ДЛЯ TILDA ========== -->
-<!-- Скопируйте весь div.article-wrapper в блок T123 -->
-
+<!--
+========== НАЧАЛО HTML ДЛЯ TILDA ==========
+Скопируйте весь div.article-wrapper (включая этот div) в раздел HTML блока T123
+-->
 <div class="article-wrapper">
 
     <!-- Хлебные крошки -->
@@ -1855,6 +1925,9 @@ a.video-platform-btn:hover {
 
         <!-- Основной контент -->
         <div class="article-main">
+
+    <!-- Скрываемая часть статьи -->
+    <div class="article-content collapsed">
 
     <!-- Оглавление (только для мобильных) -->
     <div class="article-toc">
@@ -2185,14 +2258,21 @@ a.video-platform-btn:hover {
         </div>
     </section>
 
-    <!-- CTA блок -->
+    <!-- Оверлей "Читать полностью" -->
+    <div class="article-expand-overlay">
+        <button type="button" class="article-expand-btn">Читать полностью</button>
+    </div>
+
+    </div><!-- /.article-content -->
+
+    <!-- CTA блок (всегда виден) -->
     <div class="cta-box">
         <h3>Не знаете с чего начать?</h3>
         <p>Оставьте заявку на бесплатную консультацию</p>
         <a href="#" class="cta-button">Заказать консультацию</a>
     </div>
 
-    <!-- Блок "Полезная информация" -->
+    <!-- Блок "Полезная информация" (всегда виден) -->
     <div class="info-portal-block">
         <a href="https://migra-pro.com/informaciya" target="_blank" rel="noopener noreferrer">
             <div class="info-portal-title">
@@ -2216,8 +2296,8 @@ a.video-platform-btn:hover {
         <!-- Сайдбар -->
         <aside class="article-sidebar">
 
-            <!-- Содержание в сайдбаре -->
-            <div class="sidebar-toc">
+            <!-- Содержание в сайдбаре (изначально свёрнуто) -->
+            <div class="sidebar-toc collapsed">
                 <div class="sidebar-toc-title">Содержание</div>
                 <div class="sidebar-toc-content">
                     <ul class="sidebar-toc-list">
@@ -2249,13 +2329,10 @@ a.video-platform-btn:hover {
     </div><!-- /.article-layout -->
 
 </div>
-
 <!-- ========== КОНЕЦ HTML ДЛЯ TILDA ========== -->
 
+<!-- ========== НАЧАЛО JS ДЛЯ TILDA ========== -->
 <script>
-/* ========== НАЧАЛО JS ДЛЯ TILDA ========== */
-/* Скопируйте этот JS в настройки блока T123 */
-
 document.addEventListener('DOMContentLoaded', function() {
 
     // Табы способов подачи
@@ -2284,31 +2361,80 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    // Функция раскрытия статьи
+    const articleContent = document.querySelector('.article-content');
+    const sidebarToc = document.querySelector('.sidebar-toc');
+    
+    function expandArticle() {
+        if (articleContent) {
+            articleContent.classList.remove('collapsed');
+        }
+        if (sidebarToc) {
+            sidebarToc.classList.remove('collapsed');
+        }
+    }
+    
+    // Проверяем наличие якоря в URL - если есть, сразу раскрываем
+    if (window.location.hash) {
+        expandArticle();
+        // Даём время на раскрытие и прокручиваем к якорю
+        setTimeout(function() {
+            const targetElement = document.querySelector(window.location.hash);
+            if (targetElement) {
+                targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }, 100);
+    }
+
+    // Кнопка "Читать полностью" - раскрытие статьи
+    const expandBtn = document.querySelector('.article-expand-btn');
+    
+    if (expandBtn) {
+        expandBtn.addEventListener('click', function() {
+            // Раскрываем статью и содержание
+            expandArticle();
+            
+            // Отправляем цель в Яндекс.Метрику
+            if (typeof ym !== 'undefined') {
+                // Замените XXXXXXXX на ваш ID счётчика Метрики
+                ym(XXXXXXXX, 'reachGoal', 'show_full_article');
+            }
+            
+            // Альтернативный вариант для старого кода Метрики
+            if (typeof yaCounter !== 'undefined') {
+                yaCounter.reachGoal('show_full_article');
+            }
+        });
+    }
+
     // Плавная прокрутка для оглавления (мобильное и сайдбар)
+    // При клике на ссылку - сначала раскрываем статью, потом скроллим
     const allTocLinks = document.querySelectorAll('.article-toc-list a, .sidebar-toc-list a');
 
     allTocLinks.forEach(link => {
         link.addEventListener('click', function(e) {
             e.preventDefault();
+            
+            // Сначала раскрываем статью
+            expandArticle();
+            
             const targetId = this.getAttribute('href').substring(1);
             const targetElement = document.getElementById(targetId);
 
             if (targetElement) {
-                targetElement.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
+                // Небольшая задержка чтобы контент раскрылся
+                setTimeout(function() {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }, 50);
             }
         });
     });
 
-    // Сворачивание/разворачивание содержания в сайдбаре
-    const sidebarTocTitle = document.querySelector('.sidebar-toc-title');
-    if (sidebarTocTitle) {
-        sidebarTocTitle.addEventListener('click', function() {
-            this.closest('.sidebar-toc').classList.toggle('collapsed');
-        });
-    }
+    // Содержание в сайдбаре - клик НЕ разворачивает (только кнопка "Читать полностью")
+    // Убрали обработчик клика на заголовок
 
     // Сворачивание/разворачивание формы в сайдбаре
     const sidebarFormHeader = document.querySelector('.sidebar-form-header');
@@ -2474,9 +2600,8 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
 });
-
-/* ========== КОНЕЦ JS ДЛЯ TILDA ========== */
 </script>
+<!-- ========== КОНЕЦ JS ДЛЯ TILDA ========== -->
 
 </body>
 </html>

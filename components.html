@@ -82,6 +82,33 @@
 &lt;/div&gt;</code></pre>
 </div>
 
+<!-- ============================================== -->
+<div class="component-block">
+    <div class="component-title">Кнопка "Читать полностью" (сворачивание статьи)</div>
+    <div class="note">Скрываемая часть статьи оборачивается в article-content. CTA и "Полезная информация" всегда видны. При клике раскрывается и отправляется цель в Я.Метрику.</div>
+    <div class="note-blue">В JS замените XXXXXXXX на ID вашего счётчика Яндекс.Метрики</div>
+    <pre><code>&lt;div class="article-main"&gt;
+
+    &lt;!-- Скрываемая часть статьи --&gt;
+    &lt;div class="article-content collapsed"&gt;
+        &lt;!-- Оглавление, видео, секции статьи --&gt;
+        ...
+
+        &lt;!-- Оверлей "Читать полностью" (в конце article-content) --&gt;
+        &lt;div class="article-expand-overlay"&gt;
+            &lt;button type="button" class="article-expand-btn"&gt;Читать полностью&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;&lt;!-- /.article-content --&gt;
+
+    &lt;!-- CTA блок (всегда виден) --&gt;
+    &lt;div class="cta-box"&gt;...&lt;/div&gt;
+
+    &lt;!-- Полезная информация (всегда виден) --&gt;
+    &lt;div class="info-portal-block"&gt;...&lt;/div&gt;
+
+&lt;/div&gt;&lt;!-- /.article-main --&gt;</code></pre>
+</div>
+
 <h2>Списки</h2>
 
 <!-- ============================================== -->
